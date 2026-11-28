@@ -3,40 +3,32 @@ name: Construir APK de Agenda Rosa
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main, master]
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Descargar proyecto
+      - name: Descargar el proyecto
         uses: actions/checkout@v4
 
-      - name: Preparar Java
+      - name: Configurar Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Preparar Gradle
+      - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
 
-      - name: Descomprimir proyecto
-        run: |
-          unzip -q AgendaRosa_Proyecto_APK_con_logo.zip -d source
-
-      - name: Compilar APK
-        run: |
-          cd source
-          gradle assembleDebug
+      - name: Construir APK
+        run: gradle assembleDebug
 
       - name: Guardar APK
         uses: actions/upload-artifact@v4
         with:
           name: Agenda-Rosa-APK
-          path: source/app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
           
