@@ -9,8 +9,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Descargar el proyecto
+      - name: Descargar el repositorio
         uses: actions/checkout@v4
+
+      - name: Descomprimir el proyecto nuevo
+        run: unzip -o AgendaRosa_APK_v2_logo_notificaciones.zip -d .
 
       - name: Configurar Java
         uses: actions/setup-java@v4
